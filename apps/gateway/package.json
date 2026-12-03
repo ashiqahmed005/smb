@@ -1,0 +1,42 @@
+{
+  "name": "@minibank/gateway",
+  "version": "0.0.0",
+  "private": true,
+  "main": "./dist/main.js",
+  "types": "./dist/main.d.ts",
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "tsx scripts/db-generate.ts",
+    "db:migrate": "tsx scripts/db-migrate.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "contracts:generate": "tsx scripts/contracts-generate.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@minibank/authn": "workspace:*",
+    "@minibank/config": "workspace:*",
+    "@minibank/contracts": "workspace:*",
+    "@minibank/observability": "workspace:*",
+    "@minibank/domain": "workspace:*",
+    "@minibank/api-client": "workspace:*",
+    "postgres": "^3.4.0",
+    "ioredis": "^5.4.0",
+    "pino": "^9.0.0",
+    "path-to-regexp": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "tsx": "^4.16.0",
+    "@types/path-to-regexp": "^1.7.0"
+  }
+}

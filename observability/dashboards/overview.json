@@ -1,0 +1,92 @@
+{
+  "dashboard": {
+    "title": "MiniBank - Overview",
+    "tags": ["minibank", "overview"],
+    "timezone": "utc",
+    "panels": [
+      {
+        "title": "HTTP Request Rate",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "sum(rate(http_requests_total[5m])) by (method, path, service)",
+            "legendFormat": "{{method}} {{path}} ({{service}})"
+          }
+        ],
+        "xaxis": {"mode": "time"},
+        "yaxes": [{"format": "reqps"}, {"format": "short"}]
+      },
+      {
+        "title": "HTTP Error Rate",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "sum(rate(http_requests_total{status=~\"5..\"}[5m])) by (service)",
+            "legendFormat": "5xx ({{service}})"
+          },
+          {
+            "expr": "sum(rate(http_requests_total{status=~\"4..\"}[5m])) by (service)",
+            "legendFormat": "4xx ({{service}})"
+          }
+        ],
+        "xaxis": {"mode": "time"},
+        "yaxes": [{"format": "reqps"}, {"format": "short"}]
+      },
+      {
+        "title": "Request Duration (p95)",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_ms_bucket[5m])) by (le, service))",
+            "legendFormat": "p95 ({{service}})"
+          }
+        ],
+        "xaxis": {"mode": "time"},
+        "yaxes": [{"format": "ms"}, {"format": "short"}]
+      },
+      {
+        "title": "Ledger Breaks",
+        "type": "stat",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "ledger_breaks_total",
+            "legendFormat": "Total Breaks"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"color": "green", "value": null},
+                {"color": "red", "value": 1}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "title": "Active Connections",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "sum(active_connections) by (service)",
+            "legendFormat": "{{service}}"
+          }
+        ],
+        "xaxis": {"mode": "time"},
+        "yaxes": [{"format": "short"}, {"format": "short"}]
+      }
+    ],
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "refresh": "10s"
+  }
+}
